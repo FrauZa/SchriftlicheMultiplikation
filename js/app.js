@@ -147,7 +147,9 @@ function renderGrid() {
     const task = state.currentTask;
     const num1Str = String(task.num1);
     const num2Str = String(task.num2);
-    const totalWidth = task.totalLength + 1;
+    const taskRowContentString = `${num1Str}×${num2Str}`;
+    const totalWidth = Math.max(task.totalLength, taskRowContentString.length) + 1;
+
 
     els.gridContainer.innerHTML = '';
     const gridEl = document.createElement('div');
@@ -155,8 +157,8 @@ function renderGrid() {
     gridEl.style.gridTemplateColumns = `repeat(${totalWidth}, var(--grid-cell-size))`;
 
     // 1. Task Row
-    const taskRowContent = `${num1Str}×${num2Str}`;
-    const taskPadding = totalWidth - taskRowContent.length;
+    const taskPadding = totalWidth - taskRowContentString.length;
+
 
     for (let i = 0; i < taskPadding; i++) {
         gridEl.appendChild(createCell('', 'borderless'));
