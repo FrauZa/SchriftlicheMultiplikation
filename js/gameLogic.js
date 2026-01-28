@@ -5,12 +5,18 @@
 const GameLogic = {
     /**
      * Generates a random task based on the mode
-     * @param {string} mode - '3x2' or '4x3'
+     * @param {string} mode - '3x1', '3x10', '3x2' or '4x3'
      * @returns {object} - { num1, num2 }
      */
     generateTask(mode) {
         let num1, num2;
-        if (mode === '3x2') {
+        if (mode === '3x1') {
+            num1 = Math.floor(Math.random() * 900) + 100; // 100-999
+            num2 = Math.floor(Math.random() * 9) + 1;     // 1-9
+        } else if (mode === '3x10') {
+            num1 = Math.floor(Math.random() * 900) + 100; // 100-999
+            num2 = (Math.floor(Math.random() * 9) + 1) * 10; // 10, 20, ..., 90
+        } else if (mode === '3x2') {
             num1 = Math.floor(Math.random() * 900) + 100; // 100-999
             num2 = Math.floor(Math.random() * 90) + 10;   // 10-99
         } else {
